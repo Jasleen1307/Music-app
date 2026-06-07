@@ -1,0 +1,445 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <input type="checkbox" id="play-toggle">
+<input type="checkbox" id="heart-toggle">
+<input type="checkbox" id="shuffle-toggle">
+<input type="checkbox" id="repeat-toggle">
+<input type="checkbox" id="nav-home"    checked>
+<input type="checkbox" id="nav-search">
+<input type="checkbox" id="nav-library">
+<input type="checkbox" id="nav-create">
+
+<!-- ══════════════ SIDEBAR ══════════════ -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+    </div>
+    <span class="logo-text">AURA</span>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-label">Menu</div>
+    <label for="nav-home" class="nav-item nav-home">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      Home
+    </label>
+    <label for="nav-search" class="nav-item nav-search">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      Search
+    </label>
+    <label for="nav-library" class="nav-item nav-library">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 5h-3v5.5c0 1.38-1.12 2.5-2.5 2.5S10 13.88 10 12.5s1.12-2.5 2.5-2.5c.57 0 1.08.19 1.5.51V5h4v2zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6z"/></svg>
+      Your Library
+    </label>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="nav-group">
+    <div class="nav-label">Playlists</div>
+    <label for="nav-create" class="nav-item nav-create">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M13 7h-2v4H7v2h4v4h2v-4h4v-2h-4zm-1-5C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+      Create Playlist
+    </label>
+  </div>
+
+  <div class="playlist-section">
+    <div class="playlist-item">
+      <div class="playlist-thumb g1">🎵</div>
+      <div><div class="playlist-name">Late Night Vibes</div><div class="playlist-meta">Playlist · 34 songs</div></div>
+    </div>
+    <div class="playlist-item">
+      <div class="playlist-thumb g2">🌿</div>
+      <div><div class="playlist-name">Morning Focus</div><div class="playlist-meta">Playlist · 22 songs</div></div>
+    </div>
+    <div class="playlist-item">
+      <div class="playlist-thumb g3">⚡</div>
+      <div><div class="playlist-name">Workout Beast</div><div class="playlist-meta">Playlist · 48 songs</div></div>
+    </div>
+    <div class="playlist-item">
+      <div class="playlist-thumb g4">🔥</div>
+      <div><div class="playlist-name">Hype Anthems</div><div class="playlist-meta">Playlist · 19 songs</div></div>
+    </div>
+    <div class="playlist-item">
+      <div class="playlist-thumb g5">🌙</div>
+      <div><div class="playlist-name">Chill Lofi</div><div class="playlist-meta">Playlist · 61 songs</div></div>
+    </div>
+    <div class="playlist-item">
+      <div class="playlist-thumb g6">💜</div>
+      <div><div class="playlist-name">Sad Hours</div><div class="playlist-meta">Playlist · 27 songs</div></div>
+    </div>
+    <div class="playlist-item">
+      <div class="playlist-thumb g7">🌊</div>
+      <div><div class="playlist-name">Ocean Waves</div><div class="playlist-meta">Playlist · 15 songs</div></div>
+    </div>
+    <div class="playlist-item">
+      <div class="playlist-thumb g8">🎸</div>
+      <div><div class="playlist-name">Rock Classics</div><div class="playlist-meta">Playlist · 41 songs</div></div>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="liked-songs-btn">
+      <div class="liked-icon">♥</div>
+      <span class="liked-label">Liked Songs</span>
+      <span style="margin-left:auto;font-size:.9rem;color:var(--muted)">312</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════════ MAIN WRAPPER ══════════════ -->
+<div class="main-wrapper">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="nav-arrows">
+      <div class="arrow-btn"><svg viewBox="0 0 24 24"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg></div>
+      <div class="arrow-btn"><svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></div>
+    </div>
+
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      <input class="search-input" type="text" placeholder="Artists, songs, podcasts…">
+    </div>
+
+    <div class="topbar-right">
+      <span class="top-btn">Upgrade</span>
+      <span class="top-btn primary">Get Pro</span>
+      <div class="avatar-wrap">
+        <div class="avatar">AJ</div>
+        <div class="avatar-menu">
+          <div class="avatar-menu-item">Profile</div>
+          <div class="avatar-menu-item">Account</div>
+          <div class="avatar-menu-item">Settings</div>
+          <div class="avatar-menu-item">Log out</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SCROLLABLE CONTENT -->
+  <div class="content">
+
+    <!-- FEATURED -->
+    <div class="section">
+      <div class="glass-badge"><span class="badge-dot"></span> Live Now · 2.4M Listeners</div>
+      <div class="section-header">
+        <h2 class="section-title">Featured Playlists</h2>
+        <span class="section-link">View All →</span>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div class="hero-card-bg hc1" style="min-height:260px">
+            <div class="hero-overlay"></div>
+            <div class="hero-info">
+              <div class="hero-tag">🏆 Editor's Pick</div>
+              <div class="hero-title">Dark Electro Nights</div>
+              <div class="hero-sub">48 tracks · 3h 12m</div>
+            </div>
+            <div class="hero-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-bg hc2">
+            <div class="hero-overlay"></div>
+            <div class="hero-info">
+              <div class="hero-tag">🌿 Trending</div>
+              <div class="hero-title">Forest Ambient</div>
+              <div class="hero-sub">22 tracks · 1h 44m</div>
+            </div>
+            <div class="hero-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-bg hc3">
+            <div class="hero-overlay"></div>
+            <div class="hero-info">
+              <div class="hero-tag">⚡ New Drop</div>
+              <div class="hero-title">Neon Pulse Remix</div>
+              <div class="hero-sub">31 tracks · 2h 05m</div>
+            </div>
+            <div class="hero-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-bg hc4">
+            <div class="hero-overlay"></div>
+            <div class="hero-info">
+              <div class="hero-tag">🔥 Hot</div>
+              <div class="hero-title">Underground Rap</div>
+              <div class="hero-sub">67 tracks · 4h 18m</div>
+            </div>
+            <div class="hero-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECENTLY PLAYED -->
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">Recently Played</h2>
+        <span class="section-link">View All →</span>
+      </div>
+      <div class="recent-row">
+        <div class="recent-card">
+          <div class="recent-thumb g1">🎸<div class="recent-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          <div><div class="recent-title">Phantom Strings</div><div class="recent-artist">The Echoes · 3:42</div></div>
+        </div>
+        <div class="recent-card">
+          <div class="recent-thumb g9">🎹<div class="recent-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          <div><div class="recent-title">Midnight Keys</div><div class="recent-artist">Luna Sol · 4:11</div></div>
+        </div>
+        <div class="recent-card">
+          <div class="recent-thumb g4">🎧<div class="recent-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          <div><div class="recent-title">Bass Drop Zero</div><div class="recent-artist">DJ Kira · 5:30</div></div>
+        </div>
+        <div class="recent-card">
+          <div class="recent-thumb g6">🎷<div class="recent-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          <div><div class="recent-title">Blue Silence</div><div class="recent-artist">Miles D · 6:05</div></div>
+        </div>
+        <div class="recent-card">
+          <div class="recent-thumb g2">🪗<div class="recent-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          <div><div class="recent-title">Verdant Fields</div><div class="recent-artist">Sage Folk · 3:58</div></div>
+        </div>
+        <div class="recent-card">
+          <div class="recent-thumb g10">🎤<div class="recent-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          <div><div class="recent-title">Neon Confession</div><div class="recent-artist">Vex Nova · 4:22</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MADE FOR YOU -->
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">Made For You ✦</h2>
+        <span class="section-link">View All →</span>
+      </div>
+      <div class="cards-grid">
+        <div class="card fade-in">
+          <div class="card-art"><div class="card-art-inner g3"><span class="card-emoji">🌌</span></div><div class="card-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          <div class="card-title">Daily Mix 1</div><div class="card-sub">Synthwave · Electronic</div>
+        </div>
+        <div class="card fade-in">
+          <div class="card-art"><div class="card-art-inner g7"><span class="card-emoji">🌿</span></div><div class="card-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          <div class="card-title">Chill Mix</div><div class="card-sub">Ambient · Lofi</div>
+        </div>
+        <div class="card fade-in">
+          <div class="card-art"><div class="card-art-inner g11"><span class="card-emoji">💔</span></div><div class="card-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          <div class="card-title">Mood Mix</div><div class="card-sub">Soul · R&amp;B</div>
+        </div>
+        <div class="card fade-in">
+          <div class="card-art"><div class="card-art-inner g4"><span class="card-emoji">⚡</span></div><div class="card-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          <div class="card-title">Energy Boost</div><div class="card-sub">Hip-hop · Trap</div>
+        </div>
+        <div class="card fade-in">
+          <div class="card-art"><div class="card-art-inner g5"><span class="card-emoji">🌙</span></div><div class="card-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          <div class="card-title">Night Drive</div><div class="card-sub">Indie · Alt-rock</div>
+        </div>
+        <div class="card fade-in">
+          <div class="card-art"><div class="card-art-inner g12"><span class="card-emoji">🎸</span></div><div class="card-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          <div class="card-title">Rock Throwback</div><div class="card-sub">Classic · 80s</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POPULAR ARTISTS -->
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">Popular Artists</h2>
+        <span class="section-link">View All →</span>
+      </div>
+      <div class="artists-grid">
+        <div class="artist-card">
+          <div class="artist-avatar">
+            <div class="artist-avatar-face g1">👩‍🎤</div>
+            <div class="artist-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+          <div class="artist-name">Nova Skye</div><div class="artist-genre">Synthpop</div>
+        </div>
+        <div class="artist-card">
+          <div class="artist-avatar">
+            <div class="artist-avatar-face g4">🎤</div>
+            <div class="artist-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+          <div class="artist-name">Blaze Koda</div><div class="artist-genre">Hip-hop</div>
+        </div>
+        <div class="artist-card">
+          <div class="artist-avatar">
+            <div class="artist-avatar-face g9">🎹</div>
+            <div class="artist-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+          <div class="artist-name">Luna Sol</div><div class="artist-genre">Neo-Soul</div>
+        </div>
+        <div class="artist-card">
+          <div class="artist-avatar">
+            <div class="artist-avatar-face g6">🎷</div>
+            <div class="artist-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+          <div class="artist-name">Sable Jazz</div><div class="artist-genre">Jazz Fusion</div>
+        </div>
+        <div class="artist-card">
+          <div class="artist-avatar">
+            <div class="artist-avatar-face g8">🥁</div>
+            <div class="artist-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+          <div class="artist-name">Rex Storm</div><div class="artist-genre">Drum &amp; Bass</div>
+        </div>
+        <div class="artist-card">
+          <div class="artist-avatar">
+            <div class="artist-avatar-face g12">🎸</div>
+            <div class="artist-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+          <div class="artist-name">The Echoes</div><div class="artist-genre">Indie Rock</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEW RELEASES -->
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">New Releases</h2>
+        <span class="section-link">View All →</span>
+      </div>
+      <div class="cards-grid">
+        <div class="card fade-in">
+          <div class="card-art"><div class="card-art-inner g6"><span class="card-emoji">💜</span></div><div class="card-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          <div class="card-title">Velvet Dreams</div><div class="card-sub">Nova Skye · Album</div>
+        </div>
+        <div class="card fade-in">
+          <div class="card-art"><div class="card-art-inner g8"><span class="card-emoji">🌋</span></div><div class="card-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          <div class="card-title">Heat Index</div><div class="card-sub">Blaze Koda · Album</div>
+        </div>
+        <div class="card fade-in">
+          <div class="card-art"><div class="card-art-inner g1"><span class="card-emoji">🔮</span></div><div class="card-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          <div class="card-title">Crystal Lattice</div><div class="card-sub">Vex Nova · Single</div>
+        </div>
+        <div class="card fade-in">
+          <div class="card-art"><div class="card-art-inner g2"><span class="card-emoji">🌊</span></div><div class="card-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          <div class="card-title">Tidal</div><div class="card-sub">Luna Sol · EP</div>
+        </div>
+        <div class="card fade-in">
+          <div class="card-art"><div class="card-art-inner g10"><span class="card-emoji">🪐</span></div><div class="card-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          <div class="card-title">Orbits</div><div class="card-sub">Sage Folk · Album</div>
+        </div>
+        <div class="card fade-in">
+          <div class="card-art"><div class="card-art-inner g5"><span class="card-emoji">🌑</span></div><div class="card-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+          <div class="card-title">Dark Matter</div><div class="card-sub">Rex Storm · Single</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-links">
+        <a class="footer-link">Company</a><a class="footer-link">About</a>
+        <a class="footer-link">Jobs</a><a class="footer-link">For the Record</a>
+        <a class="footer-link">Privacy</a><a class="footer-link">Safety</a>
+        <a class="footer-link">Help Center</a><a class="footer-link">Community Guidelines</a>
+        <a class="footer-link">Cookies</a><a class="footer-link">Ad Choices</a>
+        <a class="footer-link">Accessibility</a>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 AURA Music, Inc. All rights reserved.</span>
+        <div class="footer-lang">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+          English
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+<!-- ══════════════ PLAYER ══════════════ -->
+<div class="player">
+
+  <div class="now-playing">
+    <div class="np-art">
+      <div class="np-art-inner g3">🌌</div>
+    </div>
+    <div class="np-info">
+      <div class="np-title">Phantom Strings</div>
+      <div class="np-artist">The Echoes</div>
+    </div>
+    <label for="heart-toggle" class="heart-label" data-tip="Save">
+      <svg class="heart-outline" viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></svg>
+      <svg class="heart-filled" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </label>
+  </div>
+
+  <div class="controls">
+    <div class="ctrl-btns">
+      <label for="shuffle-toggle" class="shuffle-label" data-tip="Shuffle">
+        <svg viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
+      </label>
+      <div class="ctrl-btn" data-tip="Previous">
+        <svg viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+      </div>
+      <label for="play-toggle" class="play-label" data-tip="Play">
+        <svg class="play-icon-play" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="play-icon-pause" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      </label>
+      <div class="ctrl-btn" data-tip="Next">
+        <svg viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+      </div>
+      <label for="repeat-toggle" class="repeat-label" data-tip="Repeat">
+        <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+      </label>
+    </div>
+    <div class="progress-row">
+      <span class="time">1:18</span>
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+      <span class="time">3:42</span>
+    </div>
+  </div>
+
+  <div class="volume-area">
+    <div class="extra-btn" data-tip="Queue">
+      <svg viewBox="0 0 24 24"><path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"/></svg>
+    </div>
+    <div class="extra-btn" data-tip="Devices">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h4v-2H4V6h16v12h-4v2h4c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm-7 6l-4 4h3v6h2v-6h3l-4-4z"/></svg>
+    </div>
+    <div class="vol-icon">
+      <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+    </div>
+    <div class="volume-bar"><div class="volume-fill"></div></div>
+  </div>
+
+</div>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav">
+  <label for="nav-home" class="mob-btn">
+    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    Home
+  </label>
+  <label for="nav-search" class="mob-btn">
+    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+    Search
+  </label>
+  <label for="nav-library" class="mob-btn">
+    <svg viewBox="0 0 24 24"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 5h-3v5.5c0 1.38-1.12 2.5-2.5 2.5S10 13.88 10 12.5s1.12-2.5 2.5-2.5c.57 0 1.08.19 1.5.51V5h4v2zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6z"/></svg>
+    Library
+  </label>
+  <div class="mob-btn">
+    <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+    Profile
+  </div>
+</nav> 
+</body>
+</html>
+
+
+
