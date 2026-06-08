@@ -22,7 +22,7 @@
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  /* hide all checkboxes used for CSS toggle tricks */
+ 
   input[type="checkbox"] { display: none; }
 
   body {
@@ -88,7 +88,7 @@
     text-transform: uppercase; color: var(--muted); padding: 0 10px 8px;
   }
 
-  /* Nav items use label + hidden checkbox for active state */
+ 
   .nav-item {
     display: flex; align-items: center; gap: 12px;
     padding: 10px 12px; border-radius: 10px; cursor: pointer;
@@ -98,7 +98,7 @@
   }
   .nav-item:hover { color: var(--text); background: var(--glass-b); }
 
-  /* Active nav via checkbox hack */
+  
   #nav-home:checked ~ .sidebar .nav-home,
   #nav-search:checked ~ .sidebar .nav-search,
   #nav-library:checked ~ .sidebar .nav-library,
@@ -207,7 +207,7 @@
   }
   .top-btn.primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
 
-  /* Avatar with CSS dropdown on hover */
+ 
   .avatar-wrap { position: relative; }
   .avatar {
     width: 34px; height: 34px; border-radius: 50%;
@@ -251,7 +251,7 @@
   }
   .section-link:hover { color: var(--accent); }
 
-  /* glass badge */
+  
   .glass-badge {
     display: inline-flex; align-items: center; gap: 5px;
     padding: 4px 10px; background: var(--glass);
@@ -399,7 +399,7 @@
     filter: drop-shadow(0 4px 12px rgba(0,0,0,.4));
   }
 
-  /* staggered fade-in */
+  
   .fade-in { animation: fadeUp .5s ease both; }
   .fade-in:nth-child(1){animation-delay:.05s} .fade-in:nth-child(2){animation-delay:.1s}
   .fade-in:nth-child(3){animation-delay:.15s} .fade-in:nth-child(4){animation-delay:.2s}
@@ -422,7 +422,7 @@
   .np-title { font-size: 1rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .np-artist { font-size: .85rem; color: var(--muted); }
 
-  /* Heart toggle — CSS only via checkbox */
+  
   .heart-label {
     margin-left: auto; flex-shrink: 0; cursor: pointer;
     color: var(--muted); transition: color var(--t), transform var(--t);
@@ -438,24 +438,24 @@
   .controls { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; }
   .ctrl-btns { display: flex; align-items: center; gap: 18px; }
 
-  /* Control button */
+  
   .ctrl-btn { color: var(--muted); cursor: pointer; transition: all var(--t); display: flex; }
   .ctrl-btn:hover { color: var(--text); transform: scale(1.1); }
   .ctrl-btn svg { width: 16px; height: 16px; fill: currentColor; }
 
-  /* Shuffle toggle */
+ 
   .shuffle-label { color: var(--muted); cursor: pointer; transition: all var(--t); display: flex; }
   .shuffle-label:hover { color: var(--text); transform: scale(1.1); }
   .shuffle-label svg { width: 16px; height: 16px; fill: currentColor; }
   #shuffle-toggle:checked ~ .player .shuffle-label { color: var(--accent); }
 
-  /* Repeat toggle */
+  
   .repeat-label { color: var(--muted); cursor: pointer; transition: all var(--t); display: flex; }
   .repeat-label:hover { color: var(--text); transform: scale(1.1); }
   .repeat-label svg { width: 16px; height: 16px; fill: currentColor; }
   #repeat-toggle:checked ~ .player .repeat-label { color: var(--accent); }
 
-  /* Play/Pause toggle */
+  
   .play-label {
     width: 38px; height: 38px; border-radius: 50%; background: #fff;
     display: flex; align-items: center; justify-content: center;
@@ -469,11 +469,11 @@
   #play-toggle:checked ~ .player .play-icon-play  { display: none; }
   #play-toggle:checked ~ .player .play-icon-pause { display: block; }
 
-  /* Spinning art when playing */
+  
   #play-toggle:checked ~ .player .np-art-inner { animation: spin 20s linear infinite; }
   @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
 
-  /* Progress bar — purely decorative, CSS animation on play */
+  
   .progress-row { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 480px; }
   .time { font-size: .8rem; color: var(--muted); flex-shrink: 0; width: 36px; }
   .time:last-child { text-align: right; }
@@ -483,7 +483,7 @@
     background: linear-gradient(90deg, var(--accent), var(--accent2));
     border-radius: 2px; position: relative;
   }
-  /* Animate progress fill when playing */
+
   #play-toggle:checked ~ .player .progress-fill {
     animation: progress-run 222s linear forwards;
   }
@@ -496,7 +496,7 @@
   .progress-bar:hover .progress-fill::after { opacity: 1; }
   .progress-bar:hover .progress-fill { background: var(--accent); }
 
-  /* Volume */
+  
   .volume-area { width: 200px; flex-shrink: 0; display: flex; align-items: center; gap: 10px; justify-content: flex-end; }
   .vol-icon { color: var(--muted); cursor: pointer; transition: color var(--t); display: flex; }
   .vol-icon:hover { color: var(--text); }
